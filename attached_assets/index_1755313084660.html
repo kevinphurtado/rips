@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validador RIPS con Visualizador - Minsalud</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <h1>Validador RIPS</h1>
+            </div>
+            <p class="subtitle">Resoluciones 2275 y 2804 de 2023</p>
+        </header>
+
+        <div class="main-content">
+            <div class="validator-panel">
+                <main>
+                    <div class="upload-section">
+                        <h2>Cargar Archivo de Factura</h2>
+                        <p>Selecciona el archivo JSON para iniciar la validación.</p>
+                        <label for="jsonFile" class="file-label">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span id="fileName">Seleccionar archivo...</span>
+                        </label>
+                        <input type="file" id="jsonFile" accept=".json" hidden>
+                        <button id="validateBtn" disabled>
+                            <i class="fas fa-check-circle"></i> Validar Archivo
+                        </button>
+                    </div>
+
+                    <div id="results-section" class="results-section" hidden>
+                        <h2>Resultados de la Validación</h2>
+                        <div id="summary" class="summary"></div>
+                        <div id="details" class="details"></div>
+                    </div>
+                </main>
+            </div>
+
+            <div id="viewer-panel" class="viewer-panel" hidden>
+                <h2>Visualizador de Archivo</h2>
+                <div class="code-container">
+                    <pre><code id="json-viewer" class="language-json"></code></pre>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Este es un portal de demostración. Las validaciones simuladas se basan en el anexo técnico del Ministerio de Salud y Protección Social.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
